@@ -20,8 +20,8 @@
                   (and (= a b) (= b c)) "plateau"
                   (and (< b a) (< b c)) "valley"
                   (and (> b a) (> b c)) "mountain"
-                  (> a b c) "decline"
-                  (< a b c) "incline"))
+                  (>= a b c) "decline"
+                  (<= a b c) "incline"))
     :verifications [[2 1 3]
                     [1 5 2]
                     [4 4 4]
