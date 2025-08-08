@@ -9,9 +9,8 @@
 
 (defn gen-secret
   []
-  (-> (java.util.UUID/randomUUID)
-      str
-      (subs 0 6)))
+  (let [uuid (str (java.util.UUID/randomUUID))]
+    (str "secret" (subs uuid 0 4))))
 
 (def problems
   [{:name- "valley or mountain"
