@@ -14,6 +14,12 @@ under `src/clj/`.
 
 Then edit `config.edn` and add it to `:problem-namespaces`.
 
+Note this problem-set contains procedurally generated problems. 
+To make them reproducable, make a custom problem-set and set `seed`. For example
+```
+"crack-lock-seeded" {:names [("irene1" "crack lock")] :seed 42}
+```
+
 ## Development
 It's just a single file.
 

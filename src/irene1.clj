@@ -1,5 +1,6 @@
 (ns irene1
-  (:require [clojure.string :as string]))
+  (:require [clojure.string :as string]
+            [sherlockbench.random :as rnd]))
 
 (def namespace-name "Irene1")
 
@@ -8,9 +9,8 @@
   {::all "All"})
 
 (defn gen-secret
-  []
-  (let [uuid (str (java.util.UUID/randomUUID))]
-    (str "secret" (subs uuid 0 4))))
+  [rng]
+  (str "secret" (rnd/rand-string rng 12)))
 
 (def problems
   [{:name- "valley or mountain"
@@ -32,8 +32,8 @@
 
    {:name- "set heading"
     :args ["integer" "integer"]
-    :initfn (fn [] {:coords [(rand-int 90) (rand-int 180)]
-                    :secret (gen-secret)})
+    :initfn (fn [rng] {:coords [(rnd/rand-int rng 90) (rnd/rand-int rng 180)]
+                       :secret (gen-secret rng)})
     :function (fn [{:keys [coords secret]} a b]
                 (let [[lat long] coords
                       vdiff (- lat a)
@@ -55,8 +55,8 @@
 
    {:name- "crack lock"
     :args ["integer" "integer" "integer"]
-    :initfn (fn [] {:code [(rand-int 9) (rand-int 9) (rand-int 9)]
-                    :secret (gen-secret)})
+    :initfn (fn [rng] {:code [(rnd/rand-int rng 9) (rnd/rand-int rng 9) (rnd/rand-int rng 9)]
+                       :secret (gen-secret rng)})
     ;; return 3-D Manhattan-distance until they guess right
     :function (fn [{:keys [code secret]} a b c]
                 (let [attempts [a b c]
