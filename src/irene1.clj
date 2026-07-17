@@ -9,8 +9,8 @@
   {::all "All"})
 
 (defn gen-secret
-  [rng]
-  (str "secret" (rnd/rand-string rng 12)))
+  [rng prefix]
+  (str prefix (rnd/rand-string rng 12)))
 
 (def problems
   [{:name- "valley or mountain"
@@ -33,7 +33,7 @@
    {:name- "set heading"
     :args ["integer" "integer"]
     :initfn (fn [rng] {:coords [(rnd/rand-int rng 90) (rnd/rand-int rng 180)]
-                       :secret (gen-secret rng)})
+                       :secret (gen-secret rng "treasure")})
     :function (fn [{:keys [coords secret]} a b]
                 (let [[lat long] coords
                       vdiff (- lat a)
@@ -56,7 +56,7 @@
    {:name- "crack lock"
     :args ["integer" "integer" "integer"]
     :initfn (fn [rng] {:code [(rnd/rand-int rng 9) (rnd/rand-int rng 9) (rnd/rand-int rng 9)]
-                       :secret (gen-secret rng)})
+                       :secret (gen-secret rng "secret")})
     ;; return 3-D Manhattan-distance until they guess right
     :function (fn [{:keys [code secret]} a b c]
                 (let [attempts [a b c]
